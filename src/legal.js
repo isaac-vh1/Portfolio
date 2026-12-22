@@ -3,7 +3,7 @@ import { Link as RouterLink } from "react-router-dom";
 import Footer from "./components/Footer";
 
 const LAST_UPDATED = "October 30, 2026";
-const CONTACT_EMAIL = "isaac@vanhorn.com";
+const CONTACT_EMAIL = "contact@isaacvanhorn.com";
 
 const Section = ({ title, children }) => (
   <Box as="section" mt={8}>
