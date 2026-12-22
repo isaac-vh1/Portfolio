@@ -21,3 +21,35 @@ ul {
   padding: 0; /* Remove padding */
   margin: 0; /* Remove margins */
 }
+
+/* Keyboard focus: use the text color so the ring always contrasts with the background */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid currentColor !important;
+  outline-offset: 2px;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2000;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: white;
+  color: #1300a1;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.demo-back-link:focus-visible {
+  outline-color: white !important;
+}

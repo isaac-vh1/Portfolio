@@ -4,21 +4,24 @@ import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import {
   faGithub,
   faLinkedin,
-  faMedium,
-  faStackOverflow,
 } from "@fortawesome/free-brands-svg-icons";
 import { Box, HStack, Link } from "@chakra-ui/react";
 
 const socials = [
   {
+    label: "Email Isaac Van Horn",
     icon: faEnvelope,
     url: "mailto:contact@isaacvanhorn.com",
   },
   {
+    label: "GitHub profile (opens in a new tab)",
+    isExternal: true,
     icon: faGithub,
     url: "https://github.com/isaac-vh1",
   },
   {
+    label: "LinkedIn profile (opens in a new tab)",
+    isExternal: true,
     icon: faLinkedin,
     url: "https://www.linkedin.com/in/isaacvanhorn/",
   }
@@ -48,19 +51,11 @@ const Header = () => {
     };
   }, []);
 
-  const handleClick = (anchor) => () => {
-    const id = `${anchor}-section`;
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
-  };
-
   return (
     <Box
+      as="header"
+      // Bring the header back when a keyboard user tabs into it while it is hidden
+      onFocus={() => setShowHeader(true)}
       position="fixed"
       top={0}
       left={0}
@@ -72,35 +67,35 @@ const Header = () => {
     >
       <Box color="white" maxWidth="1280px" margin="0 auto">
         <HStack
-          px={16}
+          px={{ base: 6, md: 16 }}
           py={4}
           justifyContent="space-between"
           alignItems="center"
         >
-          <nav>
-            <HStack spacing={8}>
-              {socials.map((social, index) => (
-                <Link key={index} href={social.url} isExternal>
+          <nav aria-label="Contact and social">
+            <HStack spacing={6}>
+              {socials.map((social) => (
+                <Link
+                  key={social.url}
+                  href={social.url}
+                  isExternal={social.isExternal}
+                  aria-label={social.label}
+                  p={1}
+                >
                   <FontAwesomeIcon icon={social.icon} size="lg" />
                 </Link>
               ))}
             </HStack>
           </nav>
 
-          <nav>
+          <nav aria-label="Page sections">
             <HStack spacing={8}>
               <Link
-                onClick={handleClick("projects")}
+                href="#projects-section"
                 _hover={{ textDecoration: "none" }}
                 color="white"
               >
                 Projects
-              </Link>
-              <Link
-                onClick={handleClick("contact")}
-                _hover={{ textDecoration: "none" }}
-                color="white"
-              >
               </Link>
             </HStack>
           </nav>

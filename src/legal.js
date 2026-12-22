@@ -1,6 +1,7 @@
 import { ChakraProvider, Box, Heading, Text, UnorderedList, ListItem, Link } from "@chakra-ui/react";
 import { Link as RouterLink } from "react-router-dom";
 import Footer from "./components/Footer";
+import usePageTitle from "./hooks/usePageTitle";
 
 const LAST_UPDATED = "October 30, 2026";
 const CONTACT_EMAIL = "contact@isaacvanhorn.com";
@@ -14,17 +15,20 @@ const Section = ({ title, children }) => (
   </Box>
 );
 
-const LegalPage = ({ title, children }) => (
+const LegalPage = ({ title, children }) => {
+  usePageTitle(title);
+
+  return (
   <ChakraProvider>
     <Box minHeight="100vh" display="flex" flexDirection="column">
-      <Box as="main" flex="1" maxWidth="768px" mx="auto" px={6} py={12} lineHeight="tall">
-        <Link as={RouterLink} to="/" color="purple.600">
+      <Box as="main" id="main-content" tabIndex={-1} flex="1" maxWidth="768px" mx="auto" px={6} py={12} lineHeight="tall">
+        <Link as={RouterLink} to="/" color="purple.600" textDecoration="underline">
           ← Back to home
         </Link>
         <Heading as="h1" mt={6}>
           {title}
         </Heading>
-        <Text color="gray.500" mt={2}>
+        <Text color="gray.600" mt={2}>
           Last updated: {LAST_UPDATED}
         </Text>
         {children}
@@ -32,7 +36,8 @@ const LegalPage = ({ title, children }) => (
       <Footer />
     </Box>
   </ChakraProvider>
-);
+  );
+};
 
 export function Privacy() {
   return (
@@ -53,7 +58,7 @@ export function Privacy() {
             <b>Hosting logs.</b> The Site is hosted on GitHub Pages. GitHub may log technical
             information such as your IP address, browser type, and the pages you request for security
             and operational purposes. See the{" "}
-            <Link href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" isExternal color="purple.600">
+            <Link href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" isExternal color="purple.600" textDecoration="underline">
               GitHub Privacy Statement
             </Link>
             .
@@ -109,7 +114,7 @@ export function Privacy() {
       <Section title="Contact">
         <Text>
           Questions about this policy can be sent to{" "}
-          <Link href={`mailto:${CONTACT_EMAIL}`} color="purple.600">
+          <Link href={`mailto:${CONTACT_EMAIL}`} color="purple.600" textDecoration="underline">
             {CONTACT_EMAIL}
           </Link>
           .
@@ -188,7 +193,7 @@ export function Terms() {
       <Section title="Privacy">
         <Text>
           See the{" "}
-          <Link as={RouterLink} to="/privacy" color="purple.600">
+          <Link as={RouterLink} to="/privacy" color="purple.600" textDecoration="underline">
             Privacy Policy
           </Link>{" "}
           for how information is handled.
@@ -198,7 +203,7 @@ export function Terms() {
       <Section title="Contact">
         <Text>
           Questions about these terms can be sent to{" "}
-          <Link href={`mailto:${CONTACT_EMAIL}`} color="purple.600">
+          <Link href={`mailto:${CONTACT_EMAIL}`} color="purple.600" textDecoration="underline">
             {CONTACT_EMAIL}
           </Link>
           .

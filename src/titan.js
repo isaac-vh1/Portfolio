@@ -3,8 +3,19 @@
 import React, { useState, useEffect } from "react";
 import { parseVendorFrameHex } from "./vendorFrame.js";
 import { Spinner } from "react-bootstrap";
+import usePageTitle from "./hooks/usePageTitle";
 
-export default function Titan() {
+/** Standalone /titan page. */
+export function TitanPage() {
+  usePageTitle("Point Zero Titan");
+  return (
+    <main id="main-content" tabIndex={-1}>
+      <Titan headingLevel="h1" />
+    </main>
+  );
+}
+
+export default function Titan({ headingLevel: Title = "h2" }) {
   // Safe initial frame (avoid parse throw at mount)
   const [frame, setFrame] = useState(() => {
     try {
@@ -80,19 +91,19 @@ export default function Titan() {
         lineHeight: 1.5,
         width: "100%",
         background: "white",
-        height: "100vh",
+        minHeight: "100vh",
         padding: 24,
         boxSizing: "border-box",
         overflowBehavior: "hidden",
       }}
     >
-      <h2>Point Zero Titan</h2>
+      <Title>Point Zero Titan</Title>
 
       {error ? (
-        <h1>
+        <p role="alert" style={{ fontSize: "1.25rem", fontWeight: 600 }}>
           Error Loading data from server please refresh and try again. If error
           persists contact developer.
-        </h1>
+        </p>
       ) : null}
 
       {frame.warnings?.length ? (
@@ -107,10 +118,12 @@ export default function Titan() {
       ) : null}
 
       {loading ? (
-        <Spinner className="m-5" />
+        <Spinner className="m-5" role="status">
+          <span className="visually-hidden">Loading battery data…</span>
+        </Spinner>
       ) : (
         <div>
-          <pre style={{ background: "#f6f8fa", padding: 12, borderRadius: 6 }}>
+          <pre style={{ background: "#f6f8fa", padding: 12, borderRadius: 6, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
             Raw: {frame.rawHex}
             {"\n"}Payload: {frame.payloadHex}
             {frame.trailerHex ? `\nTrailer: ${frame.trailerHex}` : ""}

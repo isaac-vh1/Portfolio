@@ -41,7 +41,7 @@ const ProjectsSection = () => {
       alignItems="flex-start"
       spacing={8}
     >
-      <Heading as="h1" id="projects-section">
+      <Heading as="h2" id="projects-section" scrollMarginTop="80px">
         Featured Projects
       </Heading>
       <Box

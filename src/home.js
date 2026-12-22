@@ -6,18 +6,21 @@ import ContactMeSection from "./components/ContactMeSection";
 import Footer from "./components/Footer";
 import { AlertProvider } from "./context/alertContext";
 import Alert from "./components/Alert";
+import usePageTitle from "./hooks/usePageTitle";
 
 function Home() {
-return (
+  usePageTitle("Software Developer Portfolio");
+
+  return (
     <ChakraProvider>
       <AlertProvider>
-        <main>
-          <Header />
+        <Header />
+        <main id="main-content" tabIndex={-1}>
           <LandingSection />
           <ProjectsSection />
-          <Footer />
-          <Alert />
         </main>
+        <Footer />
+        <Alert />
       </AlertProvider>
     </ChakraProvider>
   );

@@ -1,33 +1,36 @@
 import React from "react";
-import { useSearchParams, useNavigate } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { ChakraProvider } from "@chakra-ui/react";
 import demos from "./demos";
 import Footer from "./components/Footer";
+import usePageTitle from "./hooks/usePageTitle";
 
 export default function DemoFrame() {
   const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
   const id = searchParams.get("id");
   const demo = Object.prototype.hasOwnProperty.call(demos, id) ? demos[id] : null;
   const title = demo ? demo.title : "Demo";
   const DemoComponent = demo && demo.component;
+  usePageTitle(demo ? `${title} Demo` : "Demo not found");
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", height: "100vh" }}>
+    <div style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
       {/* Banner */}
-      <div
+      <header
         style={{
           background: "#1300a1",
           color: "white",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: 12,
           padding: "10px 20px",
           flexShrink: 0,
           boxShadow: "0 2px 6px rgba(0,0,0,0.3)",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
           <span
             style={{
               background: "#fbbf24",
@@ -42,28 +45,33 @@ export default function DemoFrame() {
           >
             Demo
           </span>
-          <span style={{ fontWeight: 600, fontSize: 16 }}>{title}</span>
+          <h1 style={{ fontWeight: 600, fontSize: 16, lineHeight: 1.5, margin: 0 }}>{title}</h1>
           <span style={{ fontSize: 13, opacity: 0.75 }}>
             — This is a demo application
           </span>
         </div>
-        <button
-          onClick={() => navigate("/")}
+        <Link
+          to="/"
+          className="demo-back-link"
           style={{
             background: "white",
             color: "#1300a1",
-            border: "none",
+            textDecoration: "none",
             borderRadius: 6,
             padding: "6px 16px",
             fontWeight: 700,
             fontSize: 14,
-            cursor: "pointer",
           }}
         >
           ← Back to Portfolio
-        </button>
-      </div>
+        </Link>
+      </header>
 
+      <main
+        id="main-content"
+        tabIndex={-1}
+        style={{ flex: 1, display: "flex", flexDirection: "column" }}
+      >
       {/* iframe */}
       {DemoComponent ? (
         <div style={{ flex: 1, overflow: "auto" }}>
@@ -73,7 +81,7 @@ export default function DemoFrame() {
         <iframe
           src={demo.url}
           title={title}
-          style={{ flex: 1, border: "none", width: "100%" }}
+          style={{ flex: 1, minHeight: 480, border: "none", width: "100%" }}
         />
       ) : (
         <div
@@ -89,6 +97,8 @@ export default function DemoFrame() {
           Demo not found.
         </div>
       )}
+
+      </main>
 
       {/* Footer */}
       <div style={{ flexShrink: 0 }}>

@@ -22,7 +22,7 @@ const LandingSection = () => (
     }}
   >
     <VStack spacing={4} backgroundColor="rgba(0,0,0,0.75)" padding={8} borderRadius="lg">
-      <Avatar size="xl" src={isaac} alt="Isaac's Avatar" />
+      <Avatar size="xl" src={isaac} name="Isaac Van Horn" />
       <Heading as="h1" size="2xl" color="white">
         {greeting}
       </Heading>
